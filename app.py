@@ -1,6 +1,6 @@
 import os
 import time
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template, send_from_directory
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 
@@ -34,10 +34,15 @@ def allowed_file(filename):
 
 @app.route('/')
 def index():
-    return jsonify({
-        "status": "running",
-        "service": "VisionText AI"
-    })
+    return render_template('index.html')
+
+@app.route('/uploads/<path:filename>')
+def serve_upload(filename):
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+
+@app.route('/outputs/processed/<path:filename>')
+def serve_processed(filename):
+    return send_from_directory(app.config['PROCESSED_FOLDER'], filename)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():

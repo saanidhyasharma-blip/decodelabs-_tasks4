@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionText AI - OCR Dashboard</title>
+    <!-- Custom styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Header -->
+        <header>
+            <div class="logo-container">
+                <span class="logo-icon">⚡</span>
+                <h1>VisionText AI</h1>
+            </div>
+            <p>High-accuracy OCR text recognition system powered by OpenCV image preprocessing filters and Tesseract AI.</p>
+        </header>
+
+        <!-- Main Dashboard Card -->
+        <main class="glass-card">
+            
+            <!-- PANEL 1: File Upload Screen -->
+            <div id="upload-panel" class="panel active">
+                <div class="upload-container">
+                    <div id="dropzone" class="dropzone">
+                        <div class="dropzone-content">
+                            <div class="upload-icon">📥</div>
+                            <p>Drag & drop your image here</p>
+                            <span>or click to browse from files</span>
+                            <br>
+                            <span style="font-size: 0.8rem; margin-top: 10px; display: block;">Supports PNG, JPG, JPEG up to 10MB</span>
+                        </div>
+                        <input type="file" id="file-input" class="file-input" accept="image/png, image/jpeg, image/jpg">
+                    </div>
+                    
+                    <div id="file-info" style="display: none; margin-top: 15px; font-weight: 500; color: var(--accent-cyan);">
+                        Selected: <span id="selected-filename">none</span>
+                    </div>
+
+                    <button id="extract-btn" class="btn-primary" disabled>
+                        <span>Extract Text</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 2: Dynamic Processing Loader -->
+            <div id="loading-panel" class="panel">
+                <div class="loading-container">
+                    <div class="scanner"></div>
+                    <div id="loading-text" class="loading-text">Enhancing image structures...</div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: Results Dashboard View -->
+            <div id="results-panel" class="panel">
+                <div class="dashboard-layout">
+                    
+                    <!-- Left Side: Dual-Image Comparison -->
+                    <div class="image-compare-card">
+                        <div>
+                            <h3 class="dashboard-title">📷 original image</h3>
+                            <div class="image-box">
+                                <img id="original-preview" src="" alt="Original upload preview" class="preview-img">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="dashboard-title">⚙️ processed binary image</h3>
+                            <div class="image-box">
+                                <img id="processed-preview" src="" alt="Processed thresholded preview" class="preview-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: OCR Text & Metrics -->
+                    <div class="ocr-details-card">
+                        <div>
+                            <h3 class="dashboard-title">📊 statistics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-label">average confidence</div>
+                                    <div id="metric-confidence" class="metric-value highlight-cyan">0%</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">processing duration</div>
+                                    <div id="metric-duration" class="metric-value highlight-blue">0.00s</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">word count</div>
+                                    <div id="metric-words" class="metric-value highlight-purple">0</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">character count</div>
+                                    <div id="metric-chars" class="metric-value highlight-magenta">0</div>
+                                </div>
+                            </div>
+
+                            <h3 class="dashboard-title">📝 extracted text</h3>
+                            <div class="text-output-container">
+                                <textarea id="extracted-text" class="text-textarea" readonly placeholder="No text extracted."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Actions Controls -->
+                        <div class="actions-row">
+                            <button id="copy-btn" class="btn-secondary">
+                                <span>📋</span>
+                                <span>Copy Text</span>
+                            </button>
+                            <button id="download-btn" class="btn-accent">
+                                <span>📥</span>
+                                <span>Download Text</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Reset / Upload Another Link -->
+                <div style="display: flex; justify-content: center;">
+                    <button id="back-btn" class="btn-link">
+                        <span>↺</span>
+                        <span>Upload another image</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Popup Notifications -->
+    <div id="toast" class="toast">Text copied to clipboard!</div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 VisionText AI. Academic Artificial Intelligence Project.</p>
+    </footer>
+
+    <!-- Main Client Script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
