@@ -4,6 +4,9 @@ from flask import Flask, jsonify, request
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 
+from utils.image_processor import preprocess_image
+from utils.ocr_engine import extract_text_from_image
+
 # Load environment variables from .env file
 load_dotenv()
 
@@ -38,6 +41,9 @@ def index():
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
+    # Capture start time to calculate processing duration
+    start_time = time.time()
+    
     # Check if the post request has the file part
     if 'file' not in request.files:
         return jsonify({"error": "No file part"}), 400
@@ -59,11 +65,42 @@ def upload_file():
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], unique_filename)
         file.save(filepath)
         
-        return jsonify({
-            "success": True,
-            "filename": unique_filename,
-            "filepath": filepath
-        }), 200
+        try:
+            # Run image preprocessing (grayscale, Gaussian Blur, Adaptive Thresholding)
+            processed_filepath = preprocess_image(filepath, app.config['PROCESSED_FOLDER'])
+            
+            # Run Tesseract OCR extraction on preprocessed image
+            text, confidence = extract_text_from_image(processed_filepath)
+            
+            # Save extracted text content locally
+            text_filename = f"{name}_{timestamp}.txt"
+            text_filepath = os.path.join(app.config['TEXT_FOLDER'], text_filename)
+            with open(text_filepath, "w", encoding="utf-8") as f:
+                f.write(text)
+                
+            # Calculate metrics
+            char_count = len(text)
+            word_count = len(text.split())
+            duration = time.time() - start_time
+            
+            return jsonify({
+                "success": True,
+                "filename": unique_filename,
+                "original_path": filepath,
+                "processed_path": processed_filepath,
+                "text": text,
+                "statistics": {
+                    "char_count": char_count,
+                    "word_count": word_count,
+                    "duration": duration,
+                    "confidence": confidence
+                }
+            }), 200
+            
+        except Exception as e:
+            return jsonify({
+                "error": f"Failed to process image or extract text: {str(e)}"
+            }), 500
     
     return jsonify({"error": "Invalid file format. Supported formats: JPG, JPEG, PNG"}), 400
 
