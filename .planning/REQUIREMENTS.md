@@ -7,23 +7,23 @@
 
 ### Image Upload (UPLD)
 
-- [ ] **UPLD-01**: User can upload an image (JPG, JPEG, PNG) up to 10MB.
-- [ ] **UPLD-02**: System validates uploads and rejects unsupported formats or files > 10MB with friendly errors.
-- [ ] **UPLD-03**: System stores uploaded images temporarily on the server for processing.
+- [x] **UPLD-01**: User can upload an image (JPG, JPEG, PNG) up to 10MB.
+- [x] **UPLD-02**: System validates uploads and rejects unsupported formats or files > 10MB with friendly errors.
+- [x] **UPLD-03**: System stores uploaded images temporarily on the server for processing.
 
 ### Image Preprocessing (PROC)
 
-- [ ] **PROC-01**: System reads uploaded images and converts them to grayscale using OpenCV.
-- [ ] **PROC-02**: System applies Gaussian Blur to the grayscale image to reduce noise.
-- [ ] **PROC-03**: System applies Adaptive Thresholding to produce a binarized high-contrast image.
-- [ ] **PROC-04**: System saves the preprocessed thresholded image to `/outputs/processed/`.
+- [x] **PROC-01**: System reads uploaded images and converts them to grayscale using OpenCV.
+- [x] **PROC-02**: System applies Gaussian Blur to the grayscale image to reduce noise.
+- [x] **PROC-03**: System applies Adaptive Thresholding to produce a binarized high-contrast image.
+- [x] **PROC-04**: System saves the preprocessed thresholded image to `/outputs/processed/`.
 
 ### OCR Extraction (OCRE)
 
-- [ ] **OCRE-01**: System runs Tesseract OCR (via pytesseract) on the preprocessed image to extract text.
-- [ ] **OCRE-02**: OCR configuration restricts language to English.
-- [ ] **OCRE-03**: OCR engine uses Page Segmentation Mode (PSM) 6 (assume uniform single block of text).
-- [ ] **OCRE-04**: OCR engine extracts word-level confidence scores to calculate an average confidence score.
+- [x] **OCRE-01**: System runs Tesseract OCR (via pytesseract) on the preprocessed image to extract text.
+- [x] **OCRE-02**: OCR configuration restricts language to English.
+- [x] **OCRE-03**: OCR engine uses Page Segmentation Mode (PSM) 6 (assume uniform single block of text).
+- [x] **OCRE-04**: OCR engine extracts word-level confidence scores to calculate an average confidence score.
 
 ### Frontend Dashboard (UIFD)
 
@@ -56,17 +56,17 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| UPLD-01 | Phase 1 | Pending |
-| UPLD-02 | Phase 1 | Pending |
-| UPLD-03 | Phase 1 | Pending |
-| PROC-01 | Phase 2 | Pending |
-| PROC-02 | Phase 2 | Pending |
-| PROC-03 | Phase 2 | Pending |
-| PROC-04 | Phase 2 | Pending |
-| OCRE-01 | Phase 2 | Pending |
-| OCRE-02 | Phase 2 | Pending |
-| OCRE-03 | Phase 2 | Pending |
-| OCRE-04 | Phase 2 | Pending |
+| UPLD-01 | Phase 1 | Completed |
+| UPLD-02 | Phase 1 | Completed |
+| UPLD-03 | Phase 1 | Completed |
+| PROC-01 | Phase 2 | Completed |
+| PROC-02 | Phase 2 | Completed |
+| PROC-03 | Phase 2 | Completed |
+| PROC-04 | Phase 2 | Completed |
+| OCRE-01 | Phase 2 | Completed |
+| OCRE-02 | Phase 2 | Completed |
+| OCRE-03 | Phase 2 | Completed |
+| OCRE-04 | Phase 2 | Completed |
 | UIFD-01 | Phase 3 | Pending |
 | UIFD-02 | Phase 3 | Pending |
 | UIFD-03 | Phase 3 | Pending |
@@ -81,4 +81,4 @@
 
 ---
 *Requirements defined: 2026-06-06*
-*Last updated: 2026-06-06 after initial definition*
+*Last updated: 2026-06-06 after Phase 2 completion*
