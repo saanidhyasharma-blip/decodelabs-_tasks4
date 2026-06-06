@@ -11,7 +11,7 @@ Phase Numbering:
 - Decimal phases (e.g., 2.1): Urgent insertions
 
 - [x] **Phase 1: Project Scaffolding & File Upload** - Set up Flask structure and implement secure file upload mechanics. (completed 2026-06-06)
-- [ ] **Phase 2: Image Processing & OCR Pipeline** - Implement OpenCV filters and Tesseract OCR engine backend.
+- [x] **Phase 2: Image Processing & OCR Pipeline** - Implement OpenCV filters and Tesseract OCR engine backend. (completed 2026-06-06)
 - [ ] **Phase 3: Premium Glassmorphism UI & Dashboard** - Build modern responsive Home/Results pages with copy/download features.
 
 ## Phase Details
@@ -41,9 +41,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: Create OpenCV image processor utility `utils/image_processor.py` for thresholding filters.
-- [ ] 02-02: Create OCR text extraction module `utils/ocr_engine.py` using pytesseract.
-- [ ] 02-03: Integrate image processor and OCR engine with Flask backend upload trigger.
+- [x] 02-01: Create OpenCV image processor utility `utils/image_processor.py` for thresholding filters.
+- [x] 02-02: Create OCR text extraction module `utils/ocr_engine.py` using pytesseract.
+- [x] 02-03: Integrate image processor and OCR engine with Flask backend upload trigger.
 
 ### Phase 3: Premium Glassmorphism UI & Dashboard
 **Goal**: Design and connect the responsive web UI with glassmorphism styling, metrics visualization, text download, and clipboard capabilities.
@@ -69,5 +69,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Scaffolding & File Upload | 2/2 | Complete    | 2026-06-06 |
-| 2. Image Processing & OCR Pipeline | 0/3 | Not started | - |
+| 2. Image Processing & OCR Pipeline | 3/3 | Complete    | 2026-06-06 |
 | 3. Premium Glassmorphism UI & Dashboard | 0/3 | Not started | - |
