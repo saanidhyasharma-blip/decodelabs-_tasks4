@@ -10,7 +10,7 @@ Phase Numbering:
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (e.g., 2.1): Urgent insertions
 
-- [ ] **Phase 1: Project Scaffolding & File Upload** - Set up Flask structure and implement secure file upload mechanics.
+- [x] **Phase 1: Project Scaffolding & File Upload** - Set up Flask structure and implement secure file upload mechanics. (completed 2026-06-06)
 - [ ] **Phase 2: Image Processing & OCR Pipeline** - Implement OpenCV filters and Tesseract OCR engine backend.
 - [ ] **Phase 3: Premium Glassmorphism UI & Dashboard** - Build modern responsive Home/Results pages with copy/download features.
 
@@ -27,8 +27,8 @@ Phase Numbering:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Scaffolding, python environment, requirements, backend directories, and skeleton Flask app.
-- [ ] 01-02: File upload route, size/extension validation, and temporary storage handler.
+- [x] 01-01: Scaffolding, python environment, requirements, backend directories, and skeleton Flask app.
+- [x] 01-02: File upload route, size/extension validation, and temporary storage handler.
 
 ### Phase 2: Image Processing & OCR Pipeline
 **Goal**: Implement the core image processing utility (OpenCV) and the OCR text extraction engine (pytesseract).
@@ -68,6 +68,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Scaffolding & File Upload | 0/2 | Not started | - |
+| 1. Project Scaffolding & File Upload | 2/2 | Complete    | 2026-06-06 |
 | 2. Image Processing & OCR Pipeline | 0/3 | Not started | - |
 | 3. Premium Glassmorphism UI & Dashboard | 0/3 | Not started | - |
